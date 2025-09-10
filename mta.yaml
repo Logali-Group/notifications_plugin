@@ -1,0 +1,93 @@
+_schema-version: "3.2"
+ID: plugin
+version: 0.0.1
+modules:
+- name: plugin-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: plugin-destination-service
+    parameters:
+      content-target: true
+  - name: plugin_html_repo_host
+    parameters:
+      service-key:
+        name: plugin_html_repo_host-key
+  - name: uaa_plugin
+    parameters:
+      service-key:
+        name: uaa_plugin-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: plugin_notifications_plugin_html_repo_host
+          ServiceInstanceName: plugin-html5-app-host-service
+          ServiceKeyName: plugin_html_repo_host-key
+          sap.cloud.service: plugin_notifications
+        - Authentication: OAuth2UserTokenExchange
+          Name: plugin_notifications_uaa_plugin
+          ServiceInstanceName: plugin-xsuaa-service
+          ServiceKeyName: uaa_plugin-key
+          sap.cloud.service: plugin_notifications
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+- name: plugin-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: plugin_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - comlogaligroupnotifications.zip
+      name: comlogaligroupnotifications
+      target-path: resources/
+- name: comlogaligroupnotifications
+  type: html5
+  path: notifications
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: plugin-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: plugin-destination-service
+    service-plan: lite
+- name: plugin_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: plugin-html5-app-host-service
+    service-plan: app-host
+- name: uaa_plugin
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: plugin-xsuaa-service
+    service-plan: application
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
