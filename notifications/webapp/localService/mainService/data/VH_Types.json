@@ -1,0 +1,8 @@
+[
+  { "code": "A", "name": "Alert", "descr": null },
+  { "code": "C", "name": "Confirm", "descr": null },
+  { "code": "E", "name": "Error", "descr": null },
+  { "code": "I", "name": "Information", "descr": null },
+  { "code": "S", "name": "Success", "descr": null },
+  { "code": "W", "name": "Warning", "descr": null }
+]

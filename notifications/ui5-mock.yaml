@@ -15,10 +15,11 @@ server:
             - /resources
             - /test-resources
           url: https://ui5.sap.com
+          version: "1.120.53" # 1.120.0 no incluye sap/ushell/Container (solo preview local)
         backend:
           - path: /odata
-            url: https://25032998trial-dev-notifications-srv.cfapps.us10-001.hana.ondemand.com
-            destination: cap
+            url: https://org-dev-mx-dev-notifications-srv.cfapps.us10-001.hana.ondemand.com
+            destination: API_NOTIFICATIONS
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:

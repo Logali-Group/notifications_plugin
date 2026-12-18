@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local FLP Sandbox - Notifications plugin</title>
+    <script>
+        window["sap-ushell-config"] = {
+            defaultRenderer: "fiori2",
+            renderers: {
+                fiori2: {
+                    componentData: {
+                        config: {
+                            search: "hidden",
+                            enableSearch: false
+                        }
+                    }
+                }
+            },
+            bootstrapPlugins: {
+                NotificationsPlugin: {
+                    component: "com.logaligroup.notifications",
+                    url: "../"
+                }
+            }
+        };
+    </script>
+
+    <script id="sap-ushell-bootstrap" src="../test-resources/sap/ushell/bootstrap/sandbox.js"></script>
+    <script
+        id="sap-ui-bootstrap"
+        src="../resources/sap-ui-core.js"
+        data-sap-ui-libs="sap.m, sap.ushell, sap.ui.layout"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-compat-version="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-language="en"
+        data-sap-ui-resource-roots='{
+            "com.logaligroup.notifications": "../"
+        }'
+        data-sap-ui-on-init="module:com/logaligroup/notifications/test/flpSandbox"
+        data-sap-ui-xx-component-preload="off"
+        data-sap-ui-frame-options="allow"
+    ></script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>

@@ -6,7 +6,7 @@ metadata:
 type: application
 framework:
   name: SAPUI5
-  version: 1.120.0
+  version: 1.120.53
   libraries:
     - name: sap.m
     - name: sap.ui.core
@@ -39,8 +39,8 @@ server:
         ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
         backend:
           - path: /odata
-            url: https://25032998trial-dev-notifications-srv.cfapps.us10-001.hana.ondemand.com
-            destination: cap
+            url: https://org-dev-mx-dev-notifications-srv.cfapps.us10-001.hana.ondemand.com
+            destination: API_NOTIFICATIONS
     - name: sap-fe-mockserver
       beforeMiddleware: csp
       configuration:
